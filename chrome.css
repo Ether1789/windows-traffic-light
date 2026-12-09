@@ -1,0 +1,136 @@
+/* ============================================================
+   Windows Traffic Lights
+   macOS-style window controls for Zen Browser on Windows
+   License: MIT
+   ============================================================ */
+
+@media (-moz-platform: windows) {
+
+  :root {
+    /* Size comes from the mod preference; falls back to 12px for manual installs */
+    --wtl-size: var(--mod-wintrafficlights-size, 12px);
+    --wtl-gap: 8px;            /* space between dots (macOS: 8pt) */
+    --wtl-hit-h: 28px;         /* hover / click area height */
+    --wtl-pad: 6px;            /* padding around the group */
+    --wtl-r: calc(var(--wtl-size) / 2);
+    --wtl-glyph-size: calc(var(--wtl-size) * 0.66);
+
+    --wtl-close: #ff5f57;
+    --wtl-close-border: #e0443e;
+    --wtl-min: #febc2e;
+    --wtl-min-border: #dea123;
+    --wtl-max: #28c840;
+    --wtl-max-border: #1aab29;
+
+    --wtl-inactive: #4a4a4a;
+    --wtl-inactive-border: #3c3c3c;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      --wtl-inactive: #dcdcdc;
+      --wtl-inactive-border: #c6c6c6;
+    }
+  }
+
+  /* ---------- Group: one continuous, non-draggable hover area ---------- */
+  .titlebar-buttonbox-container,
+  .titlebar-buttonbox,
+  .titlebar-buttonbox .titlebar-button {
+    -moz-window-dragging: no-drag !important;
+  }
+
+  .titlebar-buttonbox {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0 !important;
+    padding-inline: var(--wtl-pad) !important;
+  }
+
+  /* macOS order: close → minimize → zoom */
+  .titlebar-close   { order: 1 !important; }
+  .titlebar-min     { order: 2 !important; }
+  .titlebar-max,
+  .titlebar-restore { order: 3 !important; }
+
+  /* Show only one of maximize / restore */
+  :root[sizemode="maximized"] .titlebar-buttonbox .titlebar-max,
+  :root[sizemode="fullscreen"] .titlebar-buttonbox .titlebar-max,
+  :root:not([sizemode="maximized"]):not([sizemode="fullscreen"]) .titlebar-buttonbox .titlebar-restore {
+    display: none !important;
+  }
+
+  /* ---------- Each button = transparent hit area with a dot drawn in the middle ---------- */
+  .titlebar-buttonbox .titlebar-button {
+    appearance: none !important;
+    -moz-default-appearance: none !important;
+    width: calc(var(--wtl-size) + var(--wtl-gap)) !important;
+    height: var(--wtl-hit-h) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    /* Hide every native icon (image, font glyph or stroke icon) */
+    list-style-image: none !important;
+    color: transparent !important;
+    fill: transparent !important;
+    stroke: transparent !important;
+    font-size: 0 !important;
+
+    /* Two layers: symbol on top (none by default), dot with 0.5px ring below */
+    background-color: transparent !important;
+    background-image:
+      var(--wtl-glyph, none),
+      radial-gradient(circle at center,
+        var(--wtl-color) 0 calc(var(--wtl-r) - 0.6px),
+        var(--wtl-border) calc(var(--wtl-r) - 0.5px) var(--wtl-r),
+        transparent calc(var(--wtl-r) + 0.5px)) !important;
+    background-repeat: no-repeat, no-repeat !important;
+    background-position: center, center !important;
+    background-size: var(--wtl-glyph-size) var(--wtl-glyph-size), 100% 100% !important;
+  }
+
+  .titlebar-buttonbox .titlebar-button > *,
+  .titlebar-buttonbox .titlebar-button::before,
+  .titlebar-buttonbox .titlebar-button::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .titlebar-close   { --wtl-color: var(--wtl-close); --wtl-border: var(--wtl-close-border); }
+  .titlebar-min     { --wtl-color: var(--wtl-min);   --wtl-border: var(--wtl-min-border); }
+  .titlebar-max,
+  .titlebar-restore { --wtl-color: var(--wtl-max);   --wtl-border: var(--wtl-max-border); }
+
+  /* Pressed: darken only the pressed dot */
+  .titlebar-buttonbox .titlebar-button:hover:active {
+    filter: brightness(0.82) !important;
+  }
+
+  /* ---------- Symbols: all three appear when hovering the group ---------- */
+  @media not (-moz-pref("mod.wintrafficlights.hide_symbols")) {
+    .titlebar-buttonbox:hover .titlebar-close {
+      --wtl-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1.6 1.6l4.8 4.8M6.4 1.6l-4.8 4.8' stroke='rgba(0,0,0,0.55)' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+    .titlebar-buttonbox:hover .titlebar-min {
+      --wtl-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1.2 4h5.6' stroke='rgba(0,0,0,0.55)' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
+    }
+    .titlebar-buttonbox:hover .titlebar-max,
+    .titlebar-buttonbox:hover .titlebar-restore {
+      --wtl-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M2 1.6h3.6L2 5.2z M6 6.4H2.4L6 2.8z' fill='rgba(0,0,0,0.55)'/%3E%3C/svg%3E");
+    }
+  }
+
+  /* ---------- Inactive window: gray (colors return on hover) ---------- */
+  @media not (-moz-pref("mod.wintrafficlights.no_inactive_gray")) {
+    :root:-moz-window-inactive .titlebar-buttonbox:not(:hover) .titlebar-button {
+      --wtl-color: var(--wtl-inactive) !important;
+      --wtl-border: var(--wtl-inactive-border) !important;
+    }
+  }
+
+}

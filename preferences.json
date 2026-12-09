@@ -1,0 +1,24 @@
+[
+  {
+    "property": "mod.wintrafficlights.hide_symbols",
+    "label": "Never show symbols on hover",
+    "type": "checkbox",
+    "defaultValue": false,
+    "disabledOn": ["macos", "linux"]
+  },
+  {
+    "property": "mod.wintrafficlights.no_inactive_gray",
+    "label": "Keep colors when the window is inactive",
+    "type": "checkbox",
+    "defaultValue": false,
+    "disabledOn": ["macos", "linux"]
+  },
+  {
+    "property": "mod.wintrafficlights.size",
+    "label": "Button size",
+    "type": "string",
+    "defaultValue": "12px",
+    "placeholder": "e.g. 12px",
+    "disabledOn": ["macos", "linux"]
+  }
+]

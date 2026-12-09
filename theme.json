@@ -1,0 +1,19 @@
+{
+  "id": "windows-traffic-lights",
+  "name": "Windows Traffic Lights",
+  "description": "macOS-style traffic light window controls for Zen on Windows, with hover symbols.",
+  "homepage": "https://github.com/Ether1789/windows-traffic-lights",
+  "style": {
+    "chrome": "chrome.css"
+  },
+  "preferences": "preferences.json",
+  "readme": "https://raw.githubusercontent.com/Ether1789/windows-traffic-lights/main/README.md",
+  "image": "https://raw.githubusercontent.com/Ether1789/windows-traffic-lights/main/screenshot.png",
+  "author": "Ether1789",
+  "version": "1.0.0",
+  "tags": ["window-controls", "macos", "traffic-lights", "windows"],
+  "fork": ["zen"],
+  "ai": "yes",
+  "createdAt": "2026-12-09",
+  "updatedAt": "2026-12-09"
+}
